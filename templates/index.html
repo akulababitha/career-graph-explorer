@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Career Graph Explorer</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">COGNODB • GRAPH APPLICATION</span>
+      <h1>Career Graph Explorer</h1>
+      <p>Explore how roles, skills, courses and companies connect through a graph.</p>
+
+      <div class="search-card">
+        <label for="role">Select a role</label>
+        <div class="controls">
+          <select id="role">
+            <option value="">Choose a role...</option>
+            {% for role in roles %}
+              <option>{{ role }}</option>
+            {% endfor %}
+          </select>
+          <button onclick="explore()">Explore Career</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="status" class="status hidden"></div>
+
+    <section id="results" class="results hidden">
+      <div class="result-header">
+        <div>
+          <span class="eyebrow">CAREER PATH</span>
+          <h2 id="roleTitle"></h2>
+        </div>
+      </div>
+
+      <div class="grid">
+        <article class="card">
+          <h3>Required Skills</h3>
+          <div id="skills" class="chips"></div>
+        </article>
+        <article class="card">
+          <h3>Related Roles</h3>
+          <div id="related" class="list"></div>
+        </article>
+        <article class="card">
+          <h3>Learning Resources</h3>
+          <div id="courses" class="list"></div>
+        </article>
+        <article class="card">
+          <h3>Companies</h3>
+          <div id="companies" class="list"></div>
+        </article>
+      </div>
+    </section>
+
+    <footer>Built with Flask, Neo4j Python Driver and CognoDB.</footer>
+  </main>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
