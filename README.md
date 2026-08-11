@@ -1,92 +1,50 @@
 # Career Graph Explorer
 
-A small web application demonstrating graph data modeling with CognoDB.
+A graph-based career exploration application built with Flask, Python, and CognoDB.
 
-## Use case
+## Live Demo
 
-Career decisions are relationship-heavy: a role requires skills, skills are taught by courses, companies hire for roles, and roles are connected through shared skills.
+https://career-graph-explorer.onrender.com
 
-## Why a graph database?
+## GitHub
 
-A relational schema can store the same entities, but questions such as "which roles are connected to this role through shared skills and which courses teach those skills?" require multiple joins. A graph database expresses these traversals directly as patterns, making relationship-focused queries easier to model and explain.
+https://github.com/akulababitha/career-graph-explorer
 
-## Graph model
+## Features
 
-```mermaid
-graph LR
-  Company -->|HIRES_FOR| Role
-  Role -->|REQUIRES| Skill
-  Course -->|TEACHES| Skill
-  Role -->|RELATED_TO| Role
-```
+- Explore career roles
+- View required skills
+- Discover related roles
+- Find learning resources
+- Explore companies connected to roles
+- Query graph relationships using CognoDB
 
-## Stack
+## Tech Stack
 
-- Flask
 - Python
+- Flask
 - CognoDB
-- Official Neo4j Python driver
-- HTML/CSS/JavaScript
+- Neo4j Python Driver
+- HTML
+- CSS
+- JavaScript
 
-## Project structure
+## How It Works
 
-```text
-app.py
-database/
-  seed.py
-  queries.cypher
-templates/
-static/
-requirements.txt
-```
+Users select a career role and the application queries the CognoDB graph to retrieve connected skills, related roles, learning resources, and companies.
 
-## Setup
+## Local Setup
 
-1. Create a CognoDB Cloud instance.
-2. Copy `.env.example` to `.env`.
-3. Add the CognoDB URI, username and password.
-4. Install dependencies:
+Create a `.env` file containing:
 
-```bash
+COGNODB_URI=your_cognodb_uri
+COGNODB_USERNAME=your_username
+COGNODB_PASSWORD=your_password
+
+Install dependencies:
+
 pip install -r requirements.txt
-```
 
-5. Seed the graph:
+Run:
 
-```bash
-python database/seed.py
-```
-
-6. Run:
-
-```bash
 python app.py
-```
-
-Open `http://localhost:5000`.
-
-## Main graph queries
-
-The project includes:
-- parameterized role-to-skill traversal
-- a multi-hop Role -> Skill <- Course traversal
-- shared-skill related-role discovery
-- company-to-role traversal
-
-All application queries use parameters rather than string-concatenated Cypher.
-
-## Error handling
-
-The application displays a user-friendly error when CognoDB is unavailable and includes a `/health` endpoint.
-
-## Demo
-
-Add the deployed Render URL here.
-
-## Screenshots
-
-Add screenshots of the home page, populated results, empty state and error state here.
-
-## Screen recording
-
-Add the recording link here.
