@@ -340,15 +340,15 @@ CognoDB credentials are configured as environment variables in Render.
 
 ### Python Developer
 
-![Python Developer](screenshots/python-developer1.png)
+![Python Developer](screenshots/python-developer-top.png)
 
-![Python Developer Results](screenshots/python-developer2.png)
+![Python Developer Results](screenshots/python-developer-results.png)
 
 ### Data Engineer
 
-![Data Engineer](screenshots/data-engineer1.png)
+![Data Engineer](screenshots/data-engineer-top.png)
 
-![Data Engineer Results](screenshots/data-engineer2.png)
+![Data Engineer Results](screenshots/data-engineer-results.png)
 
 ## Testing
 
